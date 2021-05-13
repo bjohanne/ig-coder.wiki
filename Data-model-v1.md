@@ -1,6 +1,6 @@
 This page documents the first version of our IG data model. Due to comprehensive changes, version 2 is documented [separately](Data-model-v2).
 
-![Sample Statement Tree v1](../assets/sample_statement_tree_v1.png?raw=true)
+![Sample Statement Tree v1](https://github.com/jbog777/ig-coder/blob/561d73cb3c51151d7a60b51ed8bc5c35192228cf/sample_statement_tree_v1.png)
 
 This illustration is an encoding of the below statement according to our data model. The two main requirements for our data model were that it should be suitable for a graph database and that it should adhere to the latest ABDICO specification as of writing. We decided to take a tree approach due to the nesting capabilities of nADICO/ABDICO.
 
