@@ -14,6 +14,8 @@ Version 2 of the data model makes several major changes:
 
 * Object and Context subtypes (direct and indirect object, activation conditions and execution constraints) are unpacked to the same level as the other components, eliminating the Subcomponent node type for the sake of simplicity
 
+### Example tree
+
 ![sample_statement_tree_v2](https://github.com/jbog777/ig-coder/blob/561d73cb3c51151d7a60b51ed8bc5c35192228cf/sample_statement_tree_v2.png)
 
 This figure shows a coding of the below institutional statement according to version 2 of the data model. The coding follows IG Extended. The statement exemplifies most features of the data model.
@@ -101,7 +103,7 @@ The `updatedAt` field is set to the current date when a node's own fields are ch
 
 * Ignoring the existence of Property nodes, all leaf nodes in a tree must be Component nodes and have text content, and only leaf nodes can have text content.
 
-* To read the coded statement, the tree should be traversed depth-first. According to the IG specification, the Object comes directly after the Attribute but you can read the Object after the Aim for the statement to make better sense in English.
+* To read the coded statement, the tree should be traversed depth-first. According to the IG specification, the Object comes directly after the Attributes but you can read the Object after the Aim for the statement to make better sense in English.
 
 ### Text content
 
@@ -119,7 +121,7 @@ The `updatedAt` field is set to the current date when a node's own fields are ch
 * The `text` field supports two coding states.
   * The `main` OR `inferredOrRephrased` fields are a non-empty string, e.g. `"Program Manager"` for nodes whose content has been coded.
   * The `main` AND `inferredOrRephrased` fields are both an empty string `""` for nodes whose content has not yet been coded.
-* Previous versions of the data model supported a third state, "intentionally empty". The empty string was reserved for this state, and the "not yet coded" state was signified by an undefined `main` field. This is no longer the case, as there is no need for this state due to optional components.
+* The previous version of the data model supported a third state, "intentionally empty". The empty string was reserved for this state, and the "not yet coded" state was signified by an undefined `main` field. This is no longer the case, as there is no need for this state due to optional components.
 * The following exceptions apply: The `main` and `inferredOrRephrased` fields are always empty strings for Component nodes of type ActivationConditions/ExecutionConstraints and Property nodes whose child is a Statement/StatementJunction.
 * If the `main` and `inferredOrRephrased` fields are both empty strings, the `prefix` and `suffix` fields are to be ignored.
 
@@ -135,7 +137,7 @@ The `updatedAt` field is set to the current date when a node's own fields are ch
   * Can be a root
   * **RegulativeStatement**
     * Represents an regulative statement where DirectObject, IndirectObject, Deontic and Or else are optional
-    * Must have exactly eight Component children: Attribute, DirectObject (optional), IndirectObject (optional), Deontic (optional), Aim, ActivationConditions, ExecutionConstraints, OrElse (optional)
+    * Must have exactly eight Component children: Attributes, DirectObject (optional), IndirectObject (optional), Deontic (optional), Aim, ActivationConditions, ExecutionConstraints, OrElse (optional)
 	* Optional children must exist but can be empty
   * **ConstitutiveStatement**
     * Represents a constitutive statement where ConstitutingProperties, Modal and Or else are optional
@@ -196,12 +198,12 @@ The `updatedAt` field is set to the current date when a node's own fields are ch
 * **OrElse**
   * Must have either one child or none
   * Cannot have text content
-    * EXCEPTION: The above rule is not implemented by the codebase, which treats Or else as able to have text content.
+    * EXCEPTION: The above rule is not implemented in the codebase, which treats Or else as able to have text content.
   * Its child, if it has one, must be of type Statement or StatementJunction
   
 **Regulative:**
 
-* **Attribute**
+* **Attributes**
   * Must have either one child or none
   * Its child, if it has one, must be of type Statement, StatementJunction or ComponentJunction
   * If it has text content, it can have any number of children if each of them is of type Property or PropertyJunction
@@ -245,34 +247,10 @@ The `updatedAt` field is set to the current date when a node's own fields are ch
   * Must have text content
 
 ### Context types
-Context types are in a hierarchy, although the hierarchy is syntactically inconsequential. They are numerically indexed, and the recurring "Beginning" and "End" types are prefixed with either "t" or "sp" to be distinct.
-
-* Temporal
-  * Point in time
-    * Beginning
-    * End
-  * Time frame
-  * Frequency
-* Spatial
-  * Location
-    * Beginning
-    * End
-  * Direction
-  * Path
-* Domain
-* State
-* State transition
-* Event
-* Cause/Reason
-* Outcome/Effect
-* Procedural order
-* Method
-  * Means
-  * Instrument
-* Purpose/Function
+Context types are the same as in the most recent version of the IG 2.0 codebook. They are in a hierarchy, although the hierarchy is syntactically inconsequential. Also, they are numerically indexed, and the recurring "Beginning" and "End" types are prefixed with either "t" (for temporal) or "sp" (for spatial) to make them distinct.
 
 ### Lists of Context components and Properties
-Component nodes of types Attribute, DirectObject, IndirectObject, ConstitutingProperties and ConstitutedEntity can have any number of Property children. Likewise, Component nodes of types ActivationConditions and ExecutionConstraints can have any number of children. These children are implicitly combined with the logical AND operator. Optionally, properties can be coded using PropertyJunction nodes to make the logical combination explicit.
+Component nodes of types Attributes, DirectObject, IndirectObject, ConstitutingProperties and ConstitutedEntity can have any number of Property children. Likewise, Component nodes of types ActivationConditions and ExecutionConstraints can have any number of children. These children are implicitly combined with the logical AND operator. Optionally, properties can be coded using PropertyJunction nodes to make the logical combination explicit.
 
 To find the index of such a child, all nodes have a function that takes a node ID and returns the children array index of the child node if it is a child of the current node. This method is preferred to keeping a mapping of IDs to indices on the node itself, because the latter method adds unnecessary data to the document tree.
 
