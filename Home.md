@@ -13,4 +13,4 @@ The project was started in fall 2019 as a student project at NTNU. In spring 202
 
 ## The Institutional Grammar
 
-IG Coder is built on IG 2.0, the current version of the Institutional Grammar. IG 2.0 is proposed in a [paper](https://doi.org/10.1111/padm.12719) by Frantz and Siddiki, and the same authors provide in-depth guidelines for applying the grammar in a [codebook](https://arxiv.org/abs/2008.08937). The IG is expected to be developed further in the near future, and IG Coder aims to keep up with these developments.
+IG Coder is built on IG 2.0, the current version of the Institutional Grammar. IG 2.0 was introduced in a [paper](https://doi.org/10.1111/padm.12719) by Frantz and Siddiki, and the same authors provide in-depth guidelines for applying the grammar in a [codebook](https://arxiv.org/abs/2008.08937). The IG is expected to be developed further in the near future, and IG Coder aims to keep up with these developments.
