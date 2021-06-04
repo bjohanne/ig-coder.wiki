@@ -1,4 +1,4 @@
-This page documents the first version of our IG data model. Due to comprehensive changes, version 2 is documented [separately](Data-model-v2).
+This page documents the first version of the IG data model. Due to comprehensive changes, version 2 is documented [separately](Data-model-v2).
 
 ![Sample Statement Tree v1](https://github.com/jbog777/ig-coder/blob/561d73cb3c51151d7a60b51ed8bc5c35192228cf/sample_statement_tree_v1.png)
 
