@@ -21,7 +21,7 @@ Linux: `node --inspect-brk node_modules/.bin/jest --runInBand`
 
 Windows: `node --inspect-brk ./node_modules/jest/bin/jest.js --runInBand`
 
-Then visit `chrome://inspect` (on Google Chrome) and open Node dev tools.
+Then visit `chrome://inspect` (in Google Chrome) and open Node developer tools.
 
 ## Data model
 
