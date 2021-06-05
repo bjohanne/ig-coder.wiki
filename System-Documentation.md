@@ -54,7 +54,7 @@ To test the backend API, run `pytest` in the virtual environment.
 ## Troubleshooting
   * Make sure there is an environment variable PYTHONPATH in the virtual environment pointing to the `server/` root
   * Make sure there is an environment variable FLASK_APP with the value "app.py" in the virtual environment
-  * Make sure there is an environment variable FLASK_RUN_PORT which, as well as two client URL variables in `client/src/core/config/environmentConfig.ts` and `<same>/urlConfig.ts` all contain the same port number (default: 5060)
+  * Make sure there is an environment variable FLASK_RUN_PORT which, as well as two client URL variables in `client/src/core/config/environmentConfig.ts` and `<same>/urlConfig.ts` all contain the same port and version number (default: `5060/v1/`)
   * Make sure there is an environment variable FLASK_ENV with the value "development" in the virtual environment
   * Make sure all pip packages in `server/requirements.txt` are installed (exception: uWSGI does not work on Windows but is not needed to run the server)
   * For Spacy, make sure a language model is installed (to do so, run `python -m spacy download en_core_web_sm` within the virtual environment)
