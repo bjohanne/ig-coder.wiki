@@ -72,11 +72,15 @@ Node types are color coded according to the key in the figure. The Or else compo
 
 ### Entry
 
-* A statement in a policy is represented by an Entry. It has a field `root` which contains the root node of the tree representing that statement.
+* A statement in a policy is represented by an Entry.
 
-* It further has a field `original` which contains the raw, unedited text of the statement, and an optional field `rephrased` which holds a rewritten version of the statement.
+* Has a field `root` which contains the root node of the tree representing that statement.
 
-* Also has a field `document` to hold the ID of the Document it belongs to.
+* Has a field `original` which contains the raw, unedited text of the statement, and an optional field `rephrased` which holds a rewritten version of the statement.
+
+* Has a field `document` to hold the ID of the Document it belongs to.
+
+* Has a field `status` to hold the coding state of the statement, which is one of: Not coded, Started, Completed.
 
 ### Node
 
