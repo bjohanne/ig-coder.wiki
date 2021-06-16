@@ -265,4 +265,4 @@ While a tree is saveable and loadable in any state, in order to export it to ano
 * Each leaf node that is not BaseNode must have non-empty text content
 * Each Component node whose first child is Property/PropertyJunction must have non-empty text content
 * For each Junction node, neither of its children can be BaseNode
-* Each TextContent object with empty `main` AND `inferredOrRephrased` fields must also have `prefix`, and `suffix` empty
+* Each TextContent object with empty `main` AND `inferredOrRephrased` fields must have `prefix` and `suffix` empty
